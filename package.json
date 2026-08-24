@@ -1,0 +1,23 @@
+{
+  "name": "fulala",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Fulala unified restaurant platform — local-first monorepo (SolidStart + SQLite + DuckDB)",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=@fulala/web",
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "test": "turbo run test",
+    "db:seed": "turbo run seed --filter=@fulala/db",
+    "db:reset": "turbo run reset --filter=@fulala/db"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.7.0"
+  }
+}

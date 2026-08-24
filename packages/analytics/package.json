@@ -1,0 +1,21 @@
+{
+  "name": "@fulala/analytics",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DuckDB analytics engine — attaches the SQLite store for OLAP queries (trends, popular items, ledger integrity).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "duckdb": "^1.4.4",
+    "@fulala/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@fulala/config": "workspace:*",
+    "typescript": "^5.7.0"
+  }
+}

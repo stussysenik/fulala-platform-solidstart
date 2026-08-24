@@ -1,0 +1,24 @@
+{
+  "name": "@fulala/domain",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure domain model — types, validators, pricing, ledger. No I/O dependencies.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./orders": "./src/orders.ts",
+    "./ledger": "./src/ledger.ts",
+    "./pricing": "./src/pricing.ts",
+    "./game": "./src/game.ts",
+    "./i18n": "./src/i18n.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@fulala/config": "workspace:*"
+  }
+}
