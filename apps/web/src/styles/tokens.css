@@ -1,30 +1,61 @@
-/* Fulala design tokens — CSS custom properties. The runtime theme engine. */
-:root {
-  --color-bg: #0e0f12;
-  --color-surface: #181a1f;
-  --color-surface-2: #21242c;
-  --color-border: #2c303a;
-  --color-text: #f2f3f5;
-  --color-text-dim: #9aa0ac;
-  --color-accent: #f59e0b;      /* amber — the kitchen fire */
-  --color-accent-2: #ef4444;    /* chili red */
-  --color-success: #22c55e;
-  --color-info: #3b82f6;
-  --radius: 14px;
-  --radius-sm: 8px;
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-mono: "DM Mono", monospace;
-  --shadow-glow: 0 0 24px -4px rgba(245, 158, 11, 0.35);
-}
+/* ===========================================================================
+   Fulala design tokens — faithful port of the original classic theme.
+   (see packages/web-menu/src/lib/theme/defaults.ts + tokens.css)
+   Light-mode, high-contrast, appetite-warm terracotta accent.
+   ===========================================================================*/
 
-[data-theme="light"] {
-  --color-bg: #faf7f2;
+:root {
+  /* Fonts */
+  --font-headline: Georgia, 'Times New Roman', serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --price-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Colors — classic theme */
+  --color-text: #1a1a1a;           /* 15:1 contrast */
+  --color-text-muted: #525252;     /* 7:1 contrast */
+  --color-price: #2d5016;          /* deep forest green — instant recognition */
+  --color-bg: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-2: #f3efe8;
-  --color-border: #e2ddd4;
-  --color-text: #1a1a1a;
-  --color-text-dim: #6b6b6b;
+  --color-accent: #c45a3b;         /* warm terracotta — appetite stimulating */
+  --color-accent-2: #e83636;
+  --color-available: #16a34a;
+  --color-unavailable: #dc2626;
+  --color-border: #e5e5e5;
+
+  /* Typography scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;              /* min 12pt for readability */
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;           // headline
+  --line-spacing: 1.5;            // 1.4-1.5x optimal
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --spacing-item-gap: 1rem;
+  --spacing-category-gap: 2rem;
+  --spacing-card-padding: 1rem;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Animation — physics-based "grilling noodles" motion */
+  --anim-ease-enter: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --anim-ease-exit: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --anim-ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --anim-duration-quick: 200ms;
+  --anim-duration-normal: 400ms;
+  --anim-duration-slow: 600ms;
+  --shadow-glow: 0 0 24px -4px rgba(196, 90, 59, 0.25);
 }
 
 * { box-sizing: border-box; }
@@ -33,23 +64,39 @@ body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
+  line-height: var(--line-spacing);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Game-driven accent animation */
+/* Scroll-triggered card entrance (original pattern) */
+@keyframes card-entrance {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-card-in {
+  animation: card-entrance var(--anim-duration-normal) var(--anim-ease-enter) forwards;
+}
+
+/* Game-driven accent animations */
 @keyframes pop {
   0% { transform: scale(0.6); opacity: 0; }
   60% { transform: scale(1.15); opacity: 1; }
   100% { transform: scale(1); }
 }
-@keyframes float-up {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-40px); opacity: 0; }
-}
+.animate-pop { animation: pop 0.35s var(--anim-ease-enter); }
+
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
-.animate-pop { animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.animate-float-up { animation: float-up 1s ease-out forwards; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-in,
+  .animate-pop {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
